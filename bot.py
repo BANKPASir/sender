@@ -1,6 +1,7 @@
 import os
 import sqlite3
 import threading
+import time
 from datetime import datetime
 
 from flask import Flask
@@ -149,7 +150,10 @@ def main():
     if not BOT_TOKEN:
         raise SystemExit("BOT_TOKEN env var is missing!")
     init_db()
+    print("DB ready, starting health server...", flush=True)
     threading.Thread(target=run_health, daemon=True).start()
+    time.sleep(1)
+    print("Starting bot polling...", flush=True)
     application = Application.builder().token(BOT_TOKEN).build()
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("setlink", setlink))
