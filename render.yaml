@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: telegram-member-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        value: 9131791447:AAEHTQN5hsnpy52GM8m_-UBs1JTKXaxbmOk
+      - key: ADMIN_ID
+        value: "8807046248"
